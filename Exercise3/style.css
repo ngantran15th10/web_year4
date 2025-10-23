@@ -1,0 +1,50 @@
+/* ===== Cấu hình chung ===== */
+body {
+  font-family: "Times New Roman", Times, serif;
+  background-color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+/* ===== Khung đồng hồ ===== */
+.clock-container {
+  text-align: center;
+  border: 1px solid #ccc;
+  padding: 50px 70px;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  background-color: #fff;
+}
+
+/* ===== Tiêu đề ===== */
+h1 {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* ===== Đồng hồ ===== */
+#clock {
+  font-size: 48px;
+  font-weight: bold;
+  color: #000;
+  letter-spacing: 2px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  .clock-container {
+    padding: 30px 40px;
+  }
+
+  #clock {
+    font-size: 36px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dynamic Table Generator</title>
+
+    <!-- Liên kết CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <h1>Dynamic Table Generator</h1>
+
+      <div class="controls">
+        <input type="number" id="rows" placeholder="Rows" />
+        <input type="number" id="cols" placeholder="Columns" />
+        <button id="generate">Generate Table</button>
+      </div>
+
+      <div id="tableContainer"></div>
+    </div>
+
+    <script>
+      const generateBtn = document.getElementById("generate");
+      const tableContainer = document.getElementById("tableContainer");
+
+      generateBtn.addEventListener("click", function () {
+        const rows = parseInt(document.getElementById("rows").value);
+        const cols = parseInt(document.getElementById("cols").value);
+
+        if (isNaN(rows) || isNaN(cols) || rows <= 0 || cols <= 0) {
+          tableContainer.innerHTML =
+            "<p>Please enter valid positive numbers!</p>";
+          return;
+        }
+
+        // Xóa bảng cũ nếu có
+        tableContainer.innerHTML = "";
+
+        // Tạo bảng mới
+        const table = document.createElement("table");
+
+        for (let i = 1; i <= rows; i++) {
+          const tr = document.createElement("tr");
+          for (let j = 1; j <= cols; j++) {
+            const td = document.createElement("td");
+            td.textContent = `(${i}, ${j})`;
+            tr.appendChild(td);
+          }
+          table.appendChild(tr);
+        }
+
+        tableContainer.appendChild(table);
+      });
+    </script>
+  </body>
+</html>
